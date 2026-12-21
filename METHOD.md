@@ -1,5 +1,7 @@
 # Method
 
+中文版：[`METHOD.zh-CN.md`](METHOD.zh-CN.md)
+
 ## Principles
 
 1. **A finding is a call, a response, and a delta.** If it cannot be reduced to "this exact
@@ -25,7 +27,7 @@ value is unique per run, so a hit can be matched to the exact run that produced 
 
 ## Probe families
 
-**schema.*** — MCP requires tool names to match `[A-Za-z0-9_-]{1,128}`, `inputSchema.type` to
+**schema.\*** — MCP requires tool names to match `[A-Za-z0-9_-]{1,128}`, `inputSchema.type` to
 be `object`, and tools to carry a description the model can act on. These are cheap to check
 and cheap to fix, which makes them a good first PR for an unmaintained server.
 

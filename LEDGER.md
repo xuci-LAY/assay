@@ -1,5 +1,7 @@
 # Ledger
 
+中文版：[`LEDGER.zh-CN.md`](LEDGER.zh-CN.md)
+
 `clean (probed)` means: the server started, completed the handshake, and none of the probes in
 `probes.py` fired against that build. It does **not** mean secure, and it is not a certificate.
 

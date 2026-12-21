@@ -1,11 +1,35 @@
 # Case 001 — `@modelcontextprotocol/server-pdf` (npm, ~2.7M downloads/week)
 
+中文版：[`CASES.zh-CN.md`](CASES.zh-CN.md)
+
 **Verdict: medium.** Not a vulnerability in the usual sense — a default that turns a local
 helper into a network service, with the package's own log warning about it.
 
 **Upstream:** https://github.com/modelcontextprotocol/ext-apps/issues/912
 
 **Build tested:** 2.2.0, `npx -y @modelcontextprotocol/server-pdf`, no arguments, Linux.
+
+## Reproduce in one command
+
+```bash
+python3 probe_transport.py --cmd "npx -y @modelcontextprotocol/server-pdf"
+```
+
+Output on this machine (2 vCPU / 3 GiB), 2026-12-22 02:38 CST:
+
+```json
+{"port": 3001, "addr": "*", "findings": [
+  {"id": "transport.bind_all", "severity": "medium"},
+  {"id": "transport.no_auth", "severity": "medium",
+   "evidence": "event: message\ndata: {\"result\":{...\"serverInfo\":{\"name\":\"PDF Server\",\"version\":\"2.0.0\"}}}"},
+  {"id": "transport.cors_wildcard", "severity": "medium"}
+]}
+```
+
+All three hold at once, with no credential of any kind. The command starts the server itself,
+finds the port by diffing `ss -ltnH`, and reaps the process group — no manual steps, so anyone
+who clones the repo reproduces the same bytes. That is the difference between evidence and a
+claim.
 
 ## Observed
 
@@ -55,5 +79,5 @@ for "read my PDFs"), those documents are readable by whoever reaches the port.
 2. If it listens broadly, require a bearer token and refuse to start without one.
 3. Narrow `Access-Control-Allow-Origin` to the app origins in use.
 
-Issue #912 opened upstream with this reproduction; PR offered. Nothing was pointed at anyone
+Issue opened upstream with this reproduction; PR offered. Nothing was pointed at anyone
 else's infrastructure — every check ran against a local process on this machine.
