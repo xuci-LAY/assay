@@ -1,0 +1,2 @@
+def audit(name, cmd, timeout=90):
+    os.makedirs(os.path.join(HERE, "findings"), exist_ok=True)

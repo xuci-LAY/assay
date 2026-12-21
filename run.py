@@ -21,6 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def audit(name, cmd, timeout=90):
+    os.makedirs(os.path.join(HERE, "findings"), exist_ok=True)
     sb = Sandbox(os.path.join("/tmp/assay/sandbox", name))
     cmd = cmd.replace("{root}", sb.root)
     client = StdioClient(cmd, env=sb.env(), timeout=timeout).start()
