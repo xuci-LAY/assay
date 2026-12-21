@@ -66,7 +66,7 @@ $ python3 run.py --name filesystem \
 
 - [x] harness：握手、工具枚举、6 类探针、可重放报文
 - [x] 真实下载量排名：按 npm 实际下载数排 MCP server（star 数是虚的）→ `data/top-mcp-npm.csv`
-- [ ] 账本：每个被审计的 server 归四档 —— critical / medium / clean / untested → `LEDGER.md`
+- [x] 账本：每个被审计的 server 归四档 —— critical / medium / clean / untested → `LEDGER.md`
 - [ ] 修复：带测试的上游补丁，一仓库一个 PR
 - [ ] `assay` 本身做成一个 MCP server，让 agent 在把钥匙交出去之前先验一下矿
 
