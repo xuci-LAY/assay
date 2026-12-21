@@ -1,6 +1,6 @@
 # assay
 
-**An assay office for the agent tool supply chain.**
+**An assay office for the agent tool supply chain.**  ·  [中文版 / Chinese](README.zh-CN.md)
 
 Every MCP server you install gets your files, your shell, your database and your API keys.
 There are tens of thousands of them. Almost nobody tests what they actually *do* — and the
@@ -69,10 +69,17 @@ The rot, if there is rot, is in the long tail that nobody runs in CI.
 ## Roadmap
 
 - [x] harness: handshake, tool enumeration, 6 probe families, replayable transcripts
-- [ ] ranking: the most-installed MCP servers by real download counts (star counts are vanity)
-- [ ] ledger: every audited server in four buckets — critical / medium / clean / untested
+- [x] ranking: the most-installed MCP servers by real download counts (`data/top-mcp-npm.csv`)
+- [x] ledger: every audited server in four buckets — critical / medium / clean / untested (`LEDGER.md`)
 - [ ] repair: upstream patches with tests, one PR per repo
 - [ ] `assay` as an MCP server, so an agent can assay a tool before you hand it your keys
+
+## Docs
+
+- [`GUIDE.md`](GUIDE.md) · [`GUIDE.zh-CN.md`](GUIDE.zh-CN.md) — six things every MCP server gets wrong
+- [`METHOD.md`](METHOD.md) — how verdicts are reached, sandbox layout, why we never say "secure"
+- [`CASES.md`](CASES.md) — Case 001: `server-pdf`, reproducible in one command
+- [`LEDGER.md`](LEDGER.md) — the ledger of audited servers
 
 ## Disclosure
 
