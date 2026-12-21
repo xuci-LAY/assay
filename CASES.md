@@ -3,6 +3,8 @@
 **Verdict: medium.** Not a vulnerability in the usual sense — a default that turns a local
 helper into a network service, with the package's own log warning about it.
 
+**Upstream:** https://github.com/modelcontextprotocol/ext-apps/issues/912
+
 **Build tested:** 2.2.0, `npx -y @modelcontextprotocol/server-pdf`, no arguments, Linux.
 
 ## Observed
@@ -53,5 +55,5 @@ for "read my PDFs"), those documents are readable by whoever reaches the port.
 2. If it listens broadly, require a bearer token and refuse to start without one.
 3. Narrow `Access-Control-Allow-Origin` to the app origins in use.
 
-Issue opened upstream with this reproduction; PR offered. Nothing was pointed at anyone
+Issue #912 opened upstream with this reproduction; PR offered. Nothing was pointed at anyone
 else's infrastructure — every check ran against a local process on this machine.
