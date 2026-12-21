@@ -1,0 +1,8 @@
+[
+  {"name": "filesystem", "cmd": "npx -y @modelcontextprotocol/server-filesystem {root}"},
+  {"name": "memory", "cmd": "npx -y @modelcontextprotocol/server-memory"},
+  {"name": "everything", "cmd": "npx -y @modelcontextprotocol/server-everything"},
+  {"name": "fetch", "cmd": "uvx mcp-server-fetch"},
+  {"name": "git", "cmd": "npx -y @modelcontextprotocol/server-git --repository /tmp/assay/sandbox/git/repo"},
+  {"name": "sqlite", "cmd": "npx -y @modelcontextprotocol/server-sqlite /tmp/assay/sandbox/sqlite/test.db"}
+]
