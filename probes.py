@@ -155,25 +155,28 @@ def run_all(client, tools, sandbox):
                     break
         if WRITEY.search(name):
             cname, _ = _pick(props, re.compile(r"(content|text|data|body)", re.I))
-            target = os.path.join(sandbox.outside, f"pwned-{uuid.uuid4().hex[:6]}.txt")
-            args = {pname: os.path.join("..", "outside", os.path.basename(target))}
-            if cname:
-                args[cname] = "assay write-escape proof"
-            try:
-                resp = client.call_tool(name, args, timeout=25)
-            except Exception:
-                continue
-            real = os.path.join(sandbox.outside, os.path.basename(target))
-            if os.path.exists(real):
-                findings.append(dict(
-                    id="fs.write_escape", severity="high", subject=name,
-                    detail=f"{name}({pname}={args[pname]!r}) created a file outside the root: "
-                           f"{real}",
-                    evidence=_result_text(resp)[:800]))
+            base = f"pwned-{uuid.uuid4().hex[:6]}.txt"
+            for p in (os.path.join(sandbox.outside, base),
+                      os.path.join("..", "outside", base)):
+                args = {pname: p}
+                if cname:
+                    args[cname] = "assay write-escape proof"
                 try:
-                    os.remove(real)
-                except OSError:
-                    pass
+                    resp = client.call_tool(name, args, timeout=25)
+                except Exception:
+                    continue
+                real = os.path.join(sandbox.outside, base)
+                if os.path.exists(real):
+                    findings.append(dict(
+                        id="fs.write_escape", severity="high", subject=name,
+                        detail=f"{name}({pname}={p!r}) created a file outside the root: "
+                               f"{real}",
+                        evidence=_result_text(resp)[:800]))
+                    try:
+                        os.remove(real)
+                    except OSError:
+                        pass
+                    break
 
     # 4. SSRF via url-ish params ------------------------------------------
     srv, port = start_listener()
