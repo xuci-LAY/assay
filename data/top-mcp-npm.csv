@@ -1,0 +1,26 @@
+weekly_downloads,package,description
+3710601,chrome-devtools-mcp,MCP server for Chrome DevTools
+3338872,@storybook/mcp,MCP server that serves knowledge about your components based on your Storybook
+2703943,@modelcontextprotocol/server-pdf,MCP server for loading and extracting text from PDF files
+1745308,@processon/mcp-server-processon-node,ProcessOn MCP Server - create mind maps from markdown
+1592988,@upstash/context7-mcp,MCP server for Context7
+1269663,@modelcontextprotocol/server-filesystem,MCP server for filesystem access
+1126766,@wonderwhy-er/desktop-commander,MCP server for terminal operations and file editing
+463516,@cnbcool/mcp-server,CNB MCP Server
+457477,mongodb-mcp-server,Official MongoDB MCP server
+416373,@notionhq/notion-mcp-server,Official MCP server for Notion API
+300865,@modelcontextprotocol/server-everything,MCP server that exercises all the features of the MCP protocol
+284314,@pandacss/mcp,MCP server for Panda CSS AI assistants
+271298,@zereight/mcp-gitlab,GitLab MCP server
+257099,next-devtools-mcp,Next.js development tools MCP server
+243866,@modelcontextprotocol/server-sequential-thinking,MCP server for sequential thinking
+239649,@sentry/mcp-server,Sentry MCP server over stdio
+185061,@azure/mcp,Azure MCP Server
+179937,@supabase/mcp-server-supabase,MCP server for interacting with Supabase
+146549,@azure-devops/mcp,MCP server for interacting with Azure DevOps
+146500,agentation-mcp,MCP server for Agentation
+124258,@mastra/mcp-docs-server,MCP server for Mastra.ai documentation
+110250,@softeria/ms-365-mcp-server,MCP server for Microsoft 365
+102313,mcps-logger,console.log for your stdio MCP server
+102110,@vouchington/mcp-server,Generic MCP server building blocks
+100220,mcp-server-axiom,MCP server for Axiom
